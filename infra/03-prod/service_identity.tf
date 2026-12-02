@@ -6,7 +6,7 @@ locals {
   consume_actions = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"]
 
   # The EU geo inference profile fans a request out to these regions, so the model has to be allowed in each of them.
-  bedrock_model_id    = "anthropic.claude-haiku-5-5"
+  bedrock_model_id    = "amazon.nova-2-lite-v1:0"
   bedrock_regions     = ["eu-north-1", "eu-west-1", "eu-west-3", "eu-central-1", "eu-south-1", "eu-south-2"]
   bedrock_profile_arn = "arn:aws:bedrock:${var.region}:${data.aws_caller_identity.current.account_id}:inference-profile/eu.${local.bedrock_model_id}"
   bedrock_actions     = ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"]
@@ -39,6 +39,26 @@ locals {
         sid       = "Photos"
         actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
         resources = ["${module.s3_photos.s3_bucket_arn}/journals/*"]
+      },
+      {
+        sid       = "RetrieveKnowledge"
+        actions   = ["bedrock:Retrieve"]
+        resources = [aws_bedrockagent_knowledge_base.plant_care.arn]
+      },
+      {
+        sid       = "KnowledgeDocuments"
+        actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
+        resources = ["${module.s3_kb_docs.s3_bucket_arn}/*"]
+      },
+      {
+        sid       = "ListKnowledgeDocuments"
+        actions   = ["s3:ListBucket"]
+        resources = [module.s3_kb_docs.s3_bucket_arn]
+      },
+      {
+        sid       = "SyncKnowledge"
+        actions   = ["bedrock:StartIngestionJob", "bedrock:GetIngestionJob", "bedrock:ListIngestionJobs"]
+        resources = [aws_bedrockagent_knowledge_base.plant_care.arn]
       },
       {
         sid       = "InvokeModelProfile"
