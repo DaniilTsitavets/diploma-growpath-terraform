@@ -101,3 +101,23 @@ output "rds_endpoint" {
   description = "Address of the PostgreSQL instance."
   value       = one(module.rds[*].db_instance_address)
 }
+
+output "knowledge_base_id" {
+  description = "Bedrock knowledge base id for plant-care retrieval."
+  value       = aws_bedrockagent_knowledge_base.plant_care.id
+}
+
+output "knowledge_base_data_source_id" {
+  description = "Data source id used to start ingestion jobs."
+  value       = aws_bedrockagent_data_source.docs.data_source_id
+}
+
+output "knowledge_base_docs_bucket" {
+  description = "Bucket the plant knowledge export job writes documents to."
+  value       = module.s3_kb_docs.s3_bucket_id
+}
+
+output "bedrock_inference_profile_arn" {
+  description = "EU inference profile of the chat and diagnosis model."
+  value       = local.bedrock_profile_arn
+}
