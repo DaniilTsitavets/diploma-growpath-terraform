@@ -1,9 +1,9 @@
 # diploma-growpath-terraform
 
-## Диаграммы
+## Diagrams
 
-Схемы архитектуры лежат в файле Draw.io на Google Drive:
+The architecture diagrams are in a Draw.io file on Google Drive:
 https://drive.google.com/file/d/1h2X2_9vnHIsQTeWAgH4zLdm0ft9QV_U8/view?usp=sharing
 
-Для просмотра файл нужно открыть через https://app.diagrams.net. Инфраструктурная часть
-находится на страницах **Landing Zone**, **Workload Account** и **Network account**.
+Open the file through https://app.diagrams.net to view it. The infrastructure part is on the
+pages **Landing Zone**, **Workload Account** and **Network account**.
